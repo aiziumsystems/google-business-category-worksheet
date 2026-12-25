@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Business Profile Category Worksheet (Free)</title>
+<meta name="description" content="Test each Google Business Profile category with four questions: keep it, list it as a service, or give it a separate profile. Free, runs in your browser.">
+<link rel="canonical" href="https://aiziumsystems.github.io/google-business-category-worksheet/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#1c1e17;font:17px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,40px);line-height:1.15}h2{margin-top:36px}fieldset{border:1px solid #ccc;border-radius:10px;margin:14px 0;padding:12px 16px;background:#fff}legend{font-weight:600;padding:0 6px}label.o{display:inline-block;margin-right:22px;padding:4px 0}input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid #888;border-radius:8px}button{font:inherit;font-weight:700;padding:11px 20px;border:0;border-radius:8px;background:#1c1e17;color:#d7ff3c;cursor:pointer}.s{font-size:15px;color:#555}li{margin:6px 0;overflow-wrap:anywhere}#m{color:#8a3d00}
+</style>
+</head>
+<body><main>
+<h1>Google Business Profile category worksheet</h1>
+<p>Lists of Google business categories run to thousands of entries, and a longer list does not make the choice easier. The useful question is what to do with each category you are tempted to add. Put them through these four questions, one at a time.</p>
+<p class="s">Nothing is sent anywhere. Your list disappears when you close the page.</p>
+<form id="f">
+<label for="c"><b>Category you are considering</b></label><input type="text" id="c" placeholder="For example: Bakery" required>
+<fieldset><legend>1. Does "This business is a ..." sound true with it?</legend><label class="o"><input type="radio" name="is" value="y" required> Yes</label><label class="o"><input type="radio" name="is" value="n"> No, we only have or sell it</label></fieldset>
+<fieldset><legend>2. Do you own and run this part yourself?</legend><label class="o"><input type="radio" name="own" value="y" required> Yes</label><label class="o"><input type="radio" name="own" value="n"> No, someone else does</label></fieldset>
+<fieldset><legend>3. Would a customer who searched only for this be happy on arrival?</legend><label class="o"><input type="radio" name="hap" value="y" required> Yes</label><label class="o"><input type="radio" name="hap" value="n"> No, or not sure</label></fieldset>
+<fieldset><legend>4. Is it the main reason most customers come?</legend><label class="o"><input type="radio" name="main" value="y" required> Yes</label><label class="o"><input type="radio" name="main" value="n"> No</label></fieldset>
+<button>Add to my plan</button></form>
+<p id="m" role="status"></p>
+<h2>Your plan</h2><ul id="l"><li>Nothing added yet.</li></ul>
+<h2>Why these questions</h2>
+<p>Google asks businesses to use as few categories as possible, to describe what the business <em>is</em> rather than what it <em>has</em>, and not to use categories as keywords. It also says a separately run business inside yours should have its own profile. Question 3 is ours: it catches categories that are technically true but would disappoint the person who searched.</p>
+<h2>Example: a grocery store</h2>
+<ul>
+<li><b>Grocery store:</b> yes to all four. Primary category.</li>
+<li><b>Bakery,</b> with its own counter and baker: true, but not the main reason people come. Additional category.</li>
+<li><b>Birthday cakes:</b> something the shop sells. List it as a product or service.</li>
+<li><b>Juice bar</b> rented to another owner: not yours. It needs its own profile.</li>
+</ul>
+<h2>Before you save the change</h2>
+<ul>
+<li>Pick from the names Google offers in your profile. You cannot invent one.</li>
+<li>Write down the current categories and the date.</li>
+<li>Make the change once. Google says editing categories may mean verifying the business again.</li>
+</ul>
+<p>For choosing between a broad and a specific option, and for using services and attributes, read <a href="https://aiziumsystems.com/blog/google-business-profile-categories/">how to choose Google Business Profile categories</a>.</p>
+<p class="s">Made by AIZIUM Systems with AI assistance. Not connected with Google. The code is free to copy.</p>
+</main>
+<script>
+const items=[];
+function decide(a){if(a.own==='n')return'Leave it out. The people who run it can have their own profile';if(a.is==='n')return'Not a category. List it under services or products';if(a.hap==='n')return'Leave it out for now. It would mislead some searchers';return a.main==='y'?'Primary category candidate':'Additional category'}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),c=document.getElementById('c');if(!c.value.trim())return;const r=decide({is:d.get('is'),own:d.get('own'),hap:d.get('hap'),main:d.get('main')});items.push([c.value.trim(),r]);const l=document.getElementById('l');l.textContent='';items.forEach(i=>{const x=document.createElement('li'),b=document.createElement('b');b.textContent=i[0]+': ';x.append(b,i[1]);l.append(x)});document.getElementById('m').textContent=items.filter(i=>i[1].startsWith('Primary')).length>1?'You have more than one primary candidate. Google allows one, so choose the most specific accurate one.':'';e.target.reset();c.focus()};
+</script>
+</body></html>
